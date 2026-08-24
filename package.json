@@ -1,0 +1,25 @@
+{
+  "name": "free-tts-and-stt-studio",
+  "version": "1.0.0",
+  "description": "Free TTS & STT Studio - 100% Free Cloud Edge-TTS 322+ Neural Voices and Google/Microsoft Cloud Speech-to-Text",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "setup": "python -m pip install -r requirements.txt",
+    "install:deps": "python -m pip install -r requirements.txt",
+    "postinstall": "python -m pip install -r requirements.txt"
+  },
+  "keywords": [
+    "edge-tts",
+    "speech-to-text",
+    "text-to-speech",
+    "tts",
+    "stt",
+    "ultron",
+    "google-cloud-speech",
+    "microsoft-edge"
+  ],
+  "author": "Viraj",
+  "license": "MIT"
+}

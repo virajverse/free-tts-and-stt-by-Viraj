@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultron STT Studio | Free Cloud Speech-to-Text</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Ambient Glow -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- App Header with Navigation Tabs -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <span class="pulse-ring"></span>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        <line x1="12" y1="19" x2="12" y2="22"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>FREE <span>STT</span></h1>
+                    <p class="subtitle">100% Free Cloud Speech-to-Text (Google & Microsoft)</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher Tabs -->
+            <nav class="nav-tabs">
+                <a href="index.html" class="nav-tab">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    </svg>
+                    <span>⚡ TTS Voice Matrix</span>
+                </a>
+                <a href="stt.html" class="nav-tab active">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    </svg>
+                    <span>🎙️ STT Speech Matrix</span>
+                </a>
+            </nav>
+
+            <div class="header-badges">
+                <div class="status-badge" id="serverStatus">
+                    <span class="status-dot live"></span>
+                    <span>FREE CLOUD ACTIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="studio-main">
+            <!-- STT Config Toolbar -->
+            <section class="stt-config-panel">
+                <div class="config-row">
+                    <!-- Engine Selector -->
+                    <div class="config-group">
+                        <label class="config-label">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg>
+                            Cloud STT Engine (Free / No Key):
+                        </label>
+                        <div class="engine-pills" id="enginePills">
+                            <button class="engine-pill active" data-engine="google">
+                                <span class="engine-icon google-icon">G</span>
+                                <span>Google Cloud (Free)</span>
+                            </button>
+                            <button class="engine-pill" data-engine="microsoft">
+                                <span class="engine-icon ms-icon">M</span>
+                                <span>Microsoft Cloud (Free)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Language Selector -->
+                    <div class="config-group">
+                        <label class="config-label" for="sttLangSelect">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            Spoken Language:
+                        </label>
+                        <select id="sttLangSelect" class="lang-select">
+                            <option value="hi-IN" selected>🇮🇳 Hindi (India) - hi-IN</option>
+                            <option value="en-IN">🇮🇳 English (India) - en-IN</option>
+                            <option value="en-US">🇺🇸 English (US) - en-US</option>
+                            <option value="en-GB">🇬🇧 English (UK) - en-GB</option>
+                            <option value="ja-JP">🇯🇵 Japanese - ja-JP</option>
+                            <option value="es-ES">🇪🇸 Spanish - es-ES</option>
+                            <option value="fr-FR">🇫🇷 French - fr-FR</option>
+                            <option value="de-DE">🇩🇪 German - de-DE</option>
+                            <option value="ru-RU">🇷🇺 Russian - ru-RU</option>
+                            <option value="zh-CN">🇨🇳 Chinese (Mandarin) - zh-CN</option>
+                            <option value="ar-SA">🇸🇦 Arabic - ar-SA</option>
+                            <option value="auto">🌐 Auto Detect (Google / MS)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dual Input Section: Live Mic + File Upload -->
+            <section class="stt-input-grid">
+                <!-- 1. Live Mic Recorder Card -->
+                <div class="stt-card mic-card">
+                    <div class="card-head">
+                        <h3>🎙️ Live Microphone Input</h3>
+                        <span class="card-subtitle">Speak directly in real-time</span>
+                    </div>
+
+                    <div class="mic-action-zone">
+                        <button class="big-mic-btn" id="recordToggleBtn" title="Click to Start/Stop Recording">
+                            <div class="mic-glow"></div>
+                            <svg class="mic-svg" viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                                <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2.5"/>
+                            </svg>
+                        </button>
+                        <div class="recording-timer" id="recordingTimer">00:00</div>
+                        <div class="mic-status-label" id="micStatusLabel">Click microphone to speak</div>
+                    </div>
+
+                    <!-- Live Equalizer Animation -->
+                    <div class="live-wave-visualizer" id="liveWave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- 2. Audio File Dropzone Card -->
+                <div class="stt-card upload-card">
+                    <div class="card-head">
+                        <h3>📁 Audio File Transcriber</h3>
+                        <span class="card-subtitle">Upload or drop any recording</span>
+                    </div>
+
+                    <div class="dropzone" id="dropzone">
+                        <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg,.flac" hidden>
+                        <div class="dropzone-content">
+                            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                            </svg>
+                            <p class="dropzone-title">Click to browse or drop audio file here</p>
+                            <p class="dropzone-formats">Supports MP3, WAV, M4A, WEBM, OGG, FLAC</p>
+                        </div>
+                    </div>
+
+                    <div class="selected-file-info hidden" id="fileInfoBox">
+                        <div class="file-name-row">
+                            <span class="file-icon">🎵</span>
+                            <span class="file-name" id="selectedFileName">filename.mp3</span>
+                            <button class="remove-file-btn" id="removeFileBtn">&times;</button>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="transcribeFileBtn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <span>Transcribe Audio File</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transcription Output Display Panel -->
+            <section class="stt-result-panel">
+                <div class="result-header">
+                    <div class="result-title-group">
+                        <h2>📝 Transcribed Speech Result</h2>
+                        <div class="meta-tags" id="metaTags">
+                            <span class="tag-pill tag-engine" id="tagEngine">Engine: Google Cloud</span>
+                            <span class="tag-pill" id="tagLang">Language: hi-IN</span>
+                            <span class="tag-pill" id="tagWordCount">0 Words</span>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button class="btn btn-secondary" id="copyResultBtn" title="Copy Text to Clipboard">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            <span>Copy Text</span>
+                        </button>
+                        <button class="btn btn-secondary" id="downloadTxtBtn" title="Download Text File">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            <span>Download .TXT</span>
+                        </button>
+                        <button class="btn btn-primary" id="sendToTtsBtn" title="Send text to Ultron Voice Matrix">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            </svg>
+                            <span>⚡ Speak with Ultron TTS</span>
+                        </button>
+                        <button class="btn btn-secondary clear-result-btn" id="clearResultBtn" title="Clear Text">Clear</button>
+                    </div>
+                </div>
+
+                <div class="result-textarea-wrapper">
+                    <textarea id="transcriptionText" rows="6" placeholder="Your transcribed speech will appear here in real-time as you speak or upload audio..."></textarea>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Interactive STT Controller -->
+    <script>
+        /**
+         * Ultron Free Cloud STT Engine Client (Google & Microsoft Cloud)
+         */
+        const STT_STATE = {
+            activeEngine: 'google', // 'google' | 'microsoft'
+            selectedLanguage: 'hi-IN',
+            isRecording: false,
+            mediaRecorder: null,
+            audioChunks: [],
+            recordTimerInterval: null,
+            recordSeconds: 0,
+            selectedFile: null,
+            webSpeechRecognizer: null
+        };
+
+        // Auto API Base resolver
+        const API_BASE = (window.location.port === '5050') 
+            ? '' 
+            : (window.location.hostname ? `http://${window.location.hostname}:5050` : 'http://localhost:5050');
+
+        const el = {
+            enginePills: document.getElementById('enginePills'),
+            sttLangSelect: document.getElementById('sttLangSelect'),
+            recordToggleBtn: document.getElementById('recordToggleBtn'),
+            recordingTimer: document.getElementById('recordingTimer'),
+            micStatusLabel: document.getElementById('micStatusLabel'),
+            liveWave: document.getElementById('liveWave'),
+            dropzone: document.getElementById('dropzone'),
+            audioFileInput: document.getElementById('audioFileInput'),
+            fileInfoBox: document.getElementById('fileInfoBox'),
+            selectedFileName: document.getElementById('selectedFileName'),
+            removeFileBtn: document.getElementById('removeFileBtn'),
+            transcribeFileBtn: document.getElementById('transcribeFileBtn'),
+            transcriptionText: document.getElementById('transcriptionText'),
+            tagEngine: document.getElementById('tagEngine'),
+            tagLang: document.getElementById('tagLang'),
+            tagWordCount: document.getElementById('tagWordCount'),
+            copyResultBtn: document.getElementById('copyResultBtn'),
+            downloadTxtBtn: document.getElementById('downloadTxtBtn'),
+            sendToTtsBtn: document.getElementById('sendToTtsBtn'),
+            clearResultBtn: document.getElementById('clearResultBtn'),
+            toastContainer: document.getElementById('toastContainer')
+        };
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerText = message;
+            el.toastContainer.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function updateWordCount() {
+            const text = el.transcriptionText.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            el.tagWordCount.innerText = `${words} Words`;
+        }
+
+        // Engine Switching
+        el.enginePills.addEventListener('click', (e) => {
+            const btn = e.target.closest('.engine-pill');
+            if (btn) {
+                el.enginePills.querySelectorAll('.engine-pill').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                STT_STATE.activeEngine = btn.getAttribute('data-engine');
+                el.tagEngine.innerText = `Engine: ${STT_STATE.activeEngine === 'google' ? 'Google Cloud' : 'Microsoft Cloud'}`;
+                showToast(`Switched to ${STT_STATE.activeEngine.toUpperCase()} Cloud STT (Free)`, 'info');
+            }
+        });
+
+        // Language Select
+        el.sttLangSelect.addEventListener('change', (e) => {
+            STT_STATE.selectedLanguage = e.target.value;
+            el.tagLang.innerText = `Language: ${STT_STATE.selectedLanguage}`;
+            showToast(`Language set to: ${STT_STATE.selectedLanguage}`, 'info');
+        });
+
+        // --- 1. MICROPHONE RECORDING & LIVE STT ---
+        el.recordToggleBtn.addEventListener('click', async () => {
+            if (!STT_STATE.isRecording) {
+                startRecording();
+            } else {
+                stopRecording();
+            }
+        });
+
+        async function startRecording() {
+            try {
+                // If using Microsoft / Browser Live Cloud engine
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (STT_STATE.activeEngine === 'microsoft' && SpeechRecognition) {
+                    startBrowserLiveSpeech();
+                    return;
+                }
+
+                // Default: Record audio buffer and send to Google Cloud Free STT API
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                STT_STATE.audioChunks = [];
+                STT_STATE.mediaRecorder = new MediaRecorder(stream);
+
+                STT_STATE.mediaRecorder.ondataavailable = (e) => {
+                    if (e.data.size > 0) STT_STATE.audioChunks.push(e.data);
+                };
+
+                STT_STATE.mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(STT_STATE.audioChunks, { type: 'audio/webm' });
+                    stream.getTracks().forEach(track => track.stop());
+                    await transcribeAudioBlob(audioBlob);
+                };
+
+                STT_STATE.mediaRecorder.start();
+                setRecordingUI(true);
+            } catch (err) {
+                console.error('Microphone access error:', err);
+                showToast('Microphone access denied or not available', 'error');
+                setRecordingUI(false);
+            }
+        }
+
+        function stopRecording() {
+            if (STT_STATE.webSpeechRecognizer) {
+                STT_STATE.webSpeechRecognizer.stop();
+                STT_STATE.webSpeechRecognizer = null;
+            }
+            if (STT_STATE.mediaRecorder && STT_STATE.mediaRecorder.state !== 'inactive') {
+                STT_STATE.mediaRecorder.stop();
+            }
+            setRecordingUI(false);
+        }
+
+        function setRecordingUI(recording) {
+            STT_STATE.isRecording = recording;
+            if (recording) {
+                el.recordToggleBtn.classList.add('recording');
+                el.liveWave.classList.add('active');
+                el.micStatusLabel.innerText = 'Listening... Click to Finish';
+                STT_STATE.recordSeconds = 0;
+                el.recordingTimer.innerText = '00:00';
+                STT_STATE.recordTimerInterval = setInterval(() => {
+                    STT_STATE.recordSeconds++;
+                    const m = Math.floor(STT_STATE.recordSeconds / 60);
+                    const s = STT_STATE.recordSeconds % 60;
+                    el.recordingTimer.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+                }, 1000);
+            } else {
+                el.recordToggleBtn.classList.remove('recording');
+                el.liveWave.classList.remove('active');
+                el.micStatusLabel.innerText = 'Click microphone to speak';
+                clearInterval(STT_STATE.recordTimerInterval);
+            }
+        }
+
+        // Browser Live Cloud Speech Recognition (Microsoft / WebSpeech)
+        function startBrowserLiveSpeech() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast('Browser SpeechRecognition not supported, falling back to server cloud engine', 'info');
+                STT_STATE.activeEngine = 'google';
+                startRecording();
+                return;
+            }
+
+            const recognizer = new SpeechRecognition();
+            recognizer.lang = STT_STATE.selectedLanguage === 'auto' ? 'hi-IN' : STT_STATE.selectedLanguage;
+            recognizer.continuous = true;
+            recognizer.interimResults = true;
+
+            recognizer.onstart = () => {
+                setRecordingUI(true);
+                showToast('Microsoft Live Speech Active', 'info');
+            };
+
+            recognizer.onresult = (event) => {
+                let interimTranscript = '';
+                let finalTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript;
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+                const currentText = el.transcriptionText.value;
+                if (finalTranscript) {
+                    el.transcriptionText.value = (currentText ? currentText + ' ' : '') + finalTranscript;
+                }
+                updateWordCount();
+            };
+
+            recognizer.onerror = (e) => {
+                console.error('Live recognition error:', e.error);
+                showToast(`Speech error: ${e.error}`, 'error');
+                stopRecording();
+            };
+
+            recognizer.onend = () => {
+                setRecordingUI(false);
+            };
+
+            STT_STATE.webSpeechRecognizer = recognizer;
+            recognizer.start();
+        }
+
+        // Send Audio Blob to Server for Free Cloud Transcription (Google / Microsoft Cloud)
+        async function transcribeAudioBlob(blob) {
+            showToast('⚡ Transcribing audio via Free Cloud API...', 'info');
+            el.micStatusLabel.innerText = 'Transcribing with Cloud AI...';
+
+            try {
+                const reader = new FileReader();
+                reader.readAsDataURL(blob);
+                reader.onloadend = async () => {
+                    const base64Audio = reader.result;
+
+                    const res = await fetch(`${API_BASE}/api/stt`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            audio: base64Audio,
+                            language: STT_STATE.selectedLanguage,
+                            engine: STT_STATE.activeEngine
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (data.status === 'SUCCESS' && data.text) {
+                        const existing = el.transcriptionText.value.trim();
+                        el.transcriptionText.value = existing ? `${existing}\n${data.text}` : data.text;
+                        updateWordCount();
+                        showToast('✅ Cloud Speech Transcription Completed!', 'success');
+                    } else {
+                        throw new Error(data.error || 'Empty cloud response');
+                    }
+                    el.micStatusLabel.innerText = 'Click microphone to speak';
+                };
+            } catch (err) {
+                console.error('Transcription error:', err);
+                showToast(`Transcription error: ${err.message}`, 'error');
+                el.micStatusLabel.innerText = 'Click microphone to speak';
+            }
+        }
+
+        // --- 2. FILE UPLOAD & DROPZONE ---
+        el.dropzone.addEventListener('click', () => el.audioFileInput.click());
+
+        el.dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            el.dropzone.classList.add('dragover');
+        });
+
+        el.dropzone.addEventListener('dragleave', () => {
+            el.dropzone.classList.remove('dragover');
+        });
+
+        el.dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            el.dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                handleSelectedFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        el.audioFileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleSelectedFile(e.target.files[0]);
+            }
+        });
+
+        function handleSelectedFile(file) {
+            STT_STATE.selectedFile = file;
+            el.selectedFileName.innerText = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+            el.dropzone.classList.add('hidden');
+            el.fileInfoBox.classList.remove('hidden');
+            showToast(`Loaded: ${file.name}`, 'info');
+        }
+
+        el.removeFileBtn.addEventListener('click', () => {
+            STT_STATE.selectedFile = null;
+            el.audioFileInput.value = '';
+            el.fileInfoBox.classList.add('hidden');
+            el.dropzone.classList.remove('hidden');
+        });
+
+        el.transcribeFileBtn.addEventListener('click', async () => {
+            if (!STT_STATE.selectedFile) return;
+            el.transcribeFileBtn.disabled = true;
+            el.transcribeFileBtn.innerHTML = '<div class="spinner-sm"></div><span>Transcribing via Cloud...</span>';
+            await transcribeAudioBlob(STT_STATE.selectedFile);
+            el.transcribeFileBtn.disabled = false;
+            el.transcribeFileBtn.innerHTML = '<span>Transcribe Audio File</span>';
+        });
+
+        // --- 3. RESULT ACTIONS ---
+        el.copyResultBtn.addEventListener('click', () => {
+            const text = el.transcriptionText.value.trim();
+            if (!text) {
+                showToast('Nothing to copy', 'info');
+                return;
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard! 📋', 'success');
+            });
+        });
+
+        el.downloadTxtBtn.addEventListener('click', () => {
+            const text = el.transcriptionText.value.trim();
+            if (!text) {
+                showToast('Nothing to download', 'info');
+                return;
+            }
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Ultron_Transcription_${Date.now()}.txt`;
+            a.click();
+            showToast('Downloaded .TXT file!', 'success');
+        });
+
+        el.sendToTtsBtn.addEventListener('click', () => {
+            const text = el.transcriptionText.value.trim();
+            if (!text) {
+                showToast('No text to send to TTS', 'info');
+                return;
+            }
+            // Store text in sessionStorage and redirect to TTS
+            sessionStorage.setItem('ultron_tts_prefill', text);
+            window.location.href = 'index.html';
+        });
+
+        el.clearResultBtn.addEventListener('click', () => {
+            el.transcriptionText.value = '';
+            updateWordCount();
+        });
+
+        el.transcriptionText.addEventListener('input', updateWordCount);
+    </script>
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultron Voice Studio | Neural TTS Matrix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Ambient Glow -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- Minimal Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <span class="pulse-ring"></span>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2v20M17 5v14M7 5v14M2 9v6M22 9v6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>FREE <span>TTS</span></h1>
+                    <p class="subtitle">High-Fidelity Neural Edge-TTS Studio (322+ Voices)</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher Tabs -->
+            <nav class="nav-tabs">
+                <a href="index.html" class="nav-tab active">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    </svg>
+                    <span>⚡ TTS Voice Matrix</span>
+                </a>
+                <a href="stt.html" class="nav-tab">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    </svg>
+                    <span>🎙️ STT Speech Matrix</span>
+                </a>
+            </nav>
+
+            <div class="header-badges">
+                <div class="status-badge" id="serverStatus">
+                    <span class="status-dot live"></span>
+                    <span id="statusText">ONLINE</span>
+                </div>
+                <div class="voice-badge">
+                    <span id="totalVoicesCount">Loading...</span> Voices
+                </div>
+            </div>
+        </header>
+
+        <!-- Studio Control & Speech Generator -->
+        <main class="studio-main">
+            <section class="generator-panel">
+                <div class="panel-header">
+                    <label for="textInput" class="panel-label">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Synthesize Speech Prompt
+                    </label>
+                    <div class="preset-chips" id="presetChips">
+                        <button type="button" class="preset-btn" data-text="Hello Viraj, Ultron neural speech matrix is fully operational at peak efficiency.">⚡ Ultron AI</button>
+                        <button type="button" class="preset-btn" data-text="नमस्ते विराज, यह एज टीटीएस का प्राकृतिक और सबसे स्पष्ट हिंदी वॉइस है।">🇮🇳 Hindi</button>
+                        <button type="button" class="preset-btn" data-text="Good morning! Today is a great day to build revolutionary AI architectures.">🇺🇸 Conversational</button>
+                        <button type="button" class="preset-btn" data-text="System diagnostics complete. All neural pathways and acoustic drivers are responding normally.">🚀 Tech Protocol</button>
+                        <button type="button" class="preset-btn clear-btn" id="clearTextBtn">Clear</button>
+                    </div>
+                </div>
+
+                <div class="textarea-wrapper">
+                    <textarea id="textInput" rows="3" placeholder="Type or paste any text in any language to generate speech...">Hello Viraj, Ultron neural speech matrix is fully operational at peak efficiency.</textarea>
+                </div>
+
+                <!-- Sliders Control Bar -->
+                <div class="tuning-bar">
+                    <!-- Rate / Speed Slider -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Speed</span>
+                            <span class="value-display" id="rateValue">1.0x (0%)</span>
+                        </div>
+                        <input type="range" id="rateSlider" min="-50" max="100" value="0" step="5">
+                    </div>
+
+                    <!-- Pitch Slider -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10s3-3 5-3 5 6 7 6 5-6 8-6"/></svg> Pitch</span>
+                            <span class="value-display" id="pitchValue">+0Hz</span>
+                        </div>
+                        <input type="range" id="pitchSlider" min="-50" max="50" value="0" step="2">
+                    </div>
+
+                    <!-- Volume Slider -->
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Volume</span>
+                            <span class="value-display" id="volumeValue">100%</span>
+                        </div>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="100" step="5">
+                    </div>
+                </div>
+
+                <!-- Master Actions -->
+                <div class="master-action-row">
+                    <div class="active-voice-pill" id="activeVoicePill">
+                        <span class="pill-dot"></span>
+                        <span class="pill-title">Active Voice:</span>
+                        <strong id="activeVoiceName">en-US-ChristopherNeural</strong>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="masterPlayBtn">
+                            <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <span id="playBtnText">Play Speech</span>
+                        </button>
+                        <button class="btn btn-secondary" id="masterDownloadBtn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                            </svg>
+                            <span>Download MP3</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Voice Matrix Explorer & Filters -->
+            <section class="explorer-section">
+                <div class="explorer-header">
+                    <h2>Voice Matrix Explorer</h2>
+                    <span class="filter-count-badge" id="visibleVoicesCount">0 voices shown</span>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="filter-toolbar">
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search voices by name, language, locale (e.g. Hindi, Christopher, hi-IN)...">
+                        <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Clear search">&times;</button>
+                    </div>
+
+                    <!-- Gender Filter -->
+                    <div class="gender-filters" id="genderFilters">
+                        <button class="filter-pill active" data-gender="ALL">All Genders</button>
+                        <button class="filter-pill" data-gender="Male">♂ Male</button>
+                        <button class="filter-pill" data-gender="Female">♀ Female</button>
+                    </div>
+
+                    <!-- Favorites Filter -->
+                    <button class="filter-pill fav-toggle-btn" id="favFilterBtn">
+                        <span class="star-icon">★</span> Bookmarks (<span id="favCount">0</span>)
+                    </button>
+                </div>
+
+                <!-- Region / Locale Quick Chips -->
+                <div class="quick-locale-bar" id="quickLocaleBar">
+                    <button class="locale-chip active" data-locale="ALL">🌍 All Regions</button>
+                    <button class="locale-chip" data-locale="hi-IN">🇮🇳 Hindi (India)</button>
+                    <button class="locale-chip" data-locale="en-US">🇺🇸 English (US)</button>
+                    <button class="locale-chip" data-locale="en-GB">🇬🇧 English (UK)</button>
+                    <button class="locale-chip" data-locale="en-IN">🇮🇳 English (India)</button>
+                    <button class="locale-chip" data-locale="ja-JP">🇯🇵 Japanese</button>
+                    <button class="locale-chip" data-locale="es-ES">🇪🇸 Spanish</button>
+                    <button class="locale-chip" data-locale="fr-FR">🇫🇷 French</button>
+                    <button class="locale-chip" data-locale="de-DE">🇩🇪 German</button>
+                    <button class="locale-chip" data-locale="ru-RU">🇷🇺 Russian</button>
+                    <button class="locale-chip" data-locale="zh-CN">🇨🇳 Chinese</button>
+                    <button class="locale-chip" data-locale="ar-SA">🇸🇦 Arabic</button>
+                </div>
+
+                <!-- Voice Cards Grid -->
+                <div class="voice-grid" id="voiceGrid">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Initializing Neural Voice Matrix from Edge-TTS Engine...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sticky Master Audio Player Bar -->
+        <footer class="sticky-player" id="stickyPlayer">
+            <div class="player-content">
+                <div class="player-voice-info">
+                    <div class="player-equalizer" id="playerEqualizer">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="player-meta">
+                        <span class="player-label">NOW PLAYING</span>
+                        <h4 id="playerVoiceTitle">en-US-ChristopherNeural</h4>
+                    </div>
+                </div>
+
+                <div class="player-controls">
+                    <audio id="globalAudioPlayer" preload="none"></audio>
+                    <button class="player-action-btn" id="playerToggleBtn" title="Play/Pause">
+                        <svg id="playerPlaySvg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <svg id="playerPauseSvg" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                    </button>
+
+                    <div class="progress-bar-container">
+                        <span class="time-label" id="currentTimeLabel">0:00</span>
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="time-label" id="durationLabel">0:00</span>
+                    </div>
+                </div>
+
+                <div class="player-side-actions">
+                    <button class="mini-btn" id="copyVoiceIdBtn" title="Copy Voice ID">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span>Copy ID</span>
+                    </button>
+                    <button class="mini-btn download-accent" id="playerDownloadBtn" title="Download MP3">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        <span>Download</span>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Interactive Client Engine Script -->
+    <script>
+        /**
+         * Ultron Voice Studio - Client Matrix Controller
+         */
+        const STATE = {
+            allVoices: [],
+            activeVoice: 'en-US-ChristopherNeural',
+            selectedGender: 'ALL',
+            selectedLocale: 'ALL',
+            searchQuery: '',
+            showFavoritesOnly: false,
+            favorites: JSON.parse(localStorage.getItem('ultron_voice_favs') || '["en-US-ChristopherNeural", "hi-IN-MadhurNeural", "hi-IN-SwaraNeural", "en-US-GuyNeural"]'),
+            isPlaying: false
+        };
+
+        // DOM References
+        const elements = {
+            totalVoicesCount: document.getElementById('totalVoicesCount'),
+            visibleVoicesCount: document.getElementById('visibleVoicesCount'),
+            textInput: document.getElementById('textInput'),
+            clearTextBtn: document.getElementById('clearTextBtn'),
+            rateSlider: document.getElementById('rateSlider'),
+            rateValue: document.getElementById('rateValue'),
+            pitchSlider: document.getElementById('pitchSlider'),
+            pitchValue: document.getElementById('pitchValue'),
+            volumeSlider: document.getElementById('volumeSlider'),
+            volumeValue: document.getElementById('volumeValue'),
+            activeVoiceName: document.getElementById('activeVoiceName'),
+            masterPlayBtn: document.getElementById('masterPlayBtn'),
+            playBtnText: document.getElementById('playBtnText'),
+            masterDownloadBtn: document.getElementById('masterDownloadBtn'),
+            searchInput: document.getElementById('searchInput'),
+            clearSearchBtn: document.getElementById('clearSearchBtn'),
+            genderFilters: document.getElementById('genderFilters'),
+            quickLocaleBar: document.getElementById('quickLocaleBar'),
+            favFilterBtn: document.getElementById('favFilterBtn'),
+            favCount: document.getElementById('favCount'),
+            voiceGrid: document.getElementById('voiceGrid'),
+            presetChips: document.getElementById('presetChips'),
+            // Audio Player
+            globalAudioPlayer: document.getElementById('globalAudioPlayer'),
+            playerToggleBtn: document.getElementById('playerToggleBtn'),
+            playerPlaySvg: document.getElementById('playerPlaySvg'),
+            playerPauseSvg: document.getElementById('playerPauseSvg'),
+            playerVoiceTitle: document.getElementById('playerVoiceTitle'),
+            playerEqualizer: document.getElementById('playerEqualizer'),
+            progressBar: document.getElementById('progressBar'),
+            progressFill: document.getElementById('progressFill'),
+            currentTimeLabel: document.getElementById('currentTimeLabel'),
+            durationLabel: document.getElementById('durationLabel'),
+            copyVoiceIdBtn: document.getElementById('copyVoiceIdBtn'),
+            playerDownloadBtn: document.getElementById('playerDownloadBtn'),
+            toastContainer: document.getElementById('toastContainer')
+        };
+
+        // Dynamic API Base URL resolver (Supports direct server, Live Server port 5500, Vite, or file://)
+        const API_BASE = (window.location.port === '5050') 
+            ? '' 
+            : (window.location.hostname ? `http://${window.location.hostname}:5050` : 'http://localhost:5050');
+
+        // Country Flag Emoji Resolver
+        function getFlagEmoji(locale) {
+            if (!locale) return '🌐';
+            const parts = locale.split('-');
+            if (parts.length < 2) return '🌐';
+            const countryCode = parts[1].toUpperCase();
+            if (countryCode.length !== 2) return '🌐';
+            const codePoints = countryCode
+                .split('')
+                .map(char => 127397 + char.charCodeAt());
+            return String.fromCodePoint(...codePoints);
+        }
+
+        // Toast Notification Helper
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerText = message;
+            elements.toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Format Seconds to MM:SS
+        function formatTime(sec) {
+            if (isNaN(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        // Fetch Voices from Server
+        async function loadVoices() {
+            try {
+                const res = await fetch(`${API_BASE}/api/voices`);
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status} from ${API_BASE}/api/voices`);
+                }
+                const data = await res.json();
+                if (data.status === 'SUCCESS' && Array.isArray(data.voices) && data.voices.length > 0) {
+                    STATE.allVoices = data.voices;
+                    elements.totalVoicesCount.innerText = data.voices.length;
+                    updateFavoritesCount();
+                    renderVoiceGrid();
+                } else {
+                    // Retry once after brief delay if server was still discovering
+                    setTimeout(loadVoices, 1500);
+                }
+            } catch (err) {
+                console.error('Error fetching voices:', err);
+                elements.voiceGrid.innerHTML = `
+                    <div class="error-state">
+                        <p>⚠️ Cannot connect to Ultron Voice server on <code>${API_BASE || 'http://localhost:5050'}</code></p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Please make sure the Node.js server is running: <br><code>node "e:\\Taliyo Tech\\VirajVerse\\Brain_Mind\\ultron voice\\server.js"</code></p>
+                        <button class="btn btn-secondary" onclick="loadVoices()">Retry Connection</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Filter and Render Voice Cards
+        function renderVoiceGrid() {
+            const query = STATE.searchQuery.toLowerCase().trim();
+            
+            const filtered = STATE.allVoices.filter(v => {
+                // Gender Filter
+                if (STATE.selectedGender !== 'ALL' && v.Gender !== STATE.selectedGender) {
+                    return false;
+                }
+                // Locale Filter
+                if (STATE.selectedLocale !== 'ALL') {
+                    if (STATE.selectedLocale.length === 2 && !v.Locale.startsWith(STATE.selectedLocale)) {
+                        return false;
+                    }
+                    if (STATE.selectedLocale.length > 2 && v.Locale !== STATE.selectedLocale) {
+                        return false;
+                    }
+                }
+                // Favorites Filter
+                if (STATE.showFavoritesOnly && !STATE.favorites.includes(v.ShortName)) {
+                    return false;
+                }
+                // Search Query Filter
+                if (query) {
+                    const matchName = v.ShortName.toLowerCase().includes(query);
+                    const matchFriendly = (v.FriendlyName || '').toLowerCase().includes(query);
+                    const matchLocale = (v.Locale || '').toLowerCase().includes(query);
+                    const matchLocaleName = (v.LocaleName || '').toLowerCase().includes(query);
+                    const matchGender = (v.Gender || '').toLowerCase().includes(query);
+                    if (!matchName && !matchFriendly && !matchLocale && !matchLocaleName && !matchGender) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+
+            elements.visibleVoicesCount.innerText = `${filtered.length} voices shown`;
+
+            if (filtered.length === 0) {
+                elements.voiceGrid.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <p>No matching voices found for the current filters.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            elements.voiceGrid.innerHTML = filtered.map(v => {
+                const isSelected = v.ShortName === STATE.activeVoice;
+                const isFav = STATE.favorites.includes(v.ShortName);
+                const flag = getFlagEmoji(v.Locale);
+                const genderIcon = v.Gender === 'Male' ? '♂' : '♀';
+                const genderClass = v.Gender === 'Male' ? 'gender-male' : 'gender-female';
+
+                // Personality Tags
+                const traits = (v.VoiceTag && v.VoiceTag.VoicePersonalities) || [];
+                const traitsHtml = traits.slice(0, 2).map(t => `<span class="tag-pill">${t}</span>`).join('');
+
+                return `
+                    <div class="voice-card ${isSelected ? 'selected' : ''}" data-voice="${v.ShortName}">
+                        <div class="card-top">
+                            <div class="card-locale">
+                                <span class="flag-icon">${flag}</span>
+                                <span class="locale-text">${v.LocaleName || v.Locale}</span>
+                            </div>
+                            <div class="card-badges">
+                                <span class="badge ${genderClass}">${genderIcon} ${v.Gender}</span>
+                                <button class="fav-star-btn ${isFav ? 'starred' : ''}" data-fav="${v.ShortName}" title="Toggle Favorite">★</button>
+                            </div>
+                        </div>
+
+                        <div class="card-main" onclick="selectVoice('${v.ShortName}')">
+                            <h3 class="voice-shortname">${v.ShortName}</h3>
+                            <div class="card-tags">
+                                <span class="tag-pill tag-code">${v.Locale}</span>
+                                ${traitsHtml}
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="card-play-btn" onclick="playVoiceSample('${v.ShortName}', event)" title="Quick Listen">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                <span>Quick Listen</span>
+                            </button>
+                            <button class="card-download-btn" onclick="downloadVoiceAudio('${v.ShortName}', event)" title="Download Sample MP3">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                                </svg>
+                            </button>
+                            <button class="card-select-btn ${isSelected ? 'active' : ''}" onclick="selectVoice('${v.ShortName}')" title="Set Active">
+                                ${isSelected ? 'Selected' : 'Use'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Select Voice as Master Active
+        function selectVoice(shortName) {
+            STATE.activeVoice = shortName;
+            elements.activeVoiceName.innerText = shortName;
+            elements.playerVoiceTitle.innerText = shortName;
+
+            // Update UI selected highlight
+            document.querySelectorAll('.voice-card').forEach(card => {
+                if (card.getAttribute('data-voice') === shortName) {
+                    card.classList.add('selected');
+                    const selBtn = card.querySelector('.card-select-btn');
+                    if (selBtn) {
+                        selBtn.classList.add('active');
+                        selBtn.innerText = 'Selected';
+                    }
+                } else {
+                    card.classList.remove('selected');
+                    const selBtn = card.querySelector('.card-select-btn');
+                    if (selBtn) {
+                        selBtn.classList.remove('active');
+                        selBtn.innerText = 'Use';
+                    }
+                }
+            });
+
+            showToast(`Active Voice: ${shortName}`, 'info');
+        }
+
+        // Toggle Favorite Voice
+        function toggleFavorite(shortName) {
+            const index = STATE.favorites.indexOf(shortName);
+            if (index >= 0) {
+                STATE.favorites.splice(index, 1);
+                showToast(`Removed from bookmarks`, 'info');
+            } else {
+                STATE.favorites.push(shortName);
+                showToast(`Added to bookmarks! ⭐`, 'success');
+            }
+            localStorage.setItem('ultron_voice_favs', JSON.stringify(STATE.favorites));
+            updateFavoritesCount();
+            renderVoiceGrid();
+        }
+
+        function updateFavoritesCount() {
+            elements.favCount.innerText = STATE.favorites.length;
+        }
+
+        // Calculate Rate / Pitch strings
+        function getTuningParams() {
+            const rateVal = parseInt(elements.rateSlider.value, 10);
+            const pitchVal = parseInt(elements.pitchSlider.value, 10);
+            const volumeVal = parseInt(elements.volumeSlider.value, 10);
+
+            const rateStr = (rateVal >= 0 ? `+${rateVal}%` : `${rateVal}%`);
+            const pitchStr = (pitchVal >= 0 ? `+${pitchVal}Hz` : `${pitchVal}Hz`);
+            const volumeStr = (volumeVal >= 100 ? '+0%' : `${volumeVal - 100}%`);
+
+            return { rate: rateStr, pitch: pitchStr, volume: volumeStr };
+        }
+
+        // Play Speech (Master or Quick Sample) via POST Blob Stream
+        let currentAudioBlobUrl = null;
+
+        async function playSpeech(voiceToUse = null) {
+            const targetVoice = voiceToUse || STATE.activeVoice;
+            const text = elements.textInput.value.trim() || 'Ultron Neural Speech Matrix Online.';
+            const tuning = getTuningParams();
+
+            selectVoice(targetVoice);
+
+            showToast(`Generating speech (${targetVoice})...`, 'info');
+            elements.playBtnText.innerText = 'Synthesizing...';
+
+            try {
+                // Use POST for robust Unicode and large payload support
+                const res = await fetch(`${API_BASE}/api/synthesize`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: text,
+                        voice: targetVoice,
+                        rate: tuning.rate,
+                        pitch: tuning.pitch,
+                        volume: tuning.volume
+                    })
+                });
+
+                if (!res.ok) {
+                    throw new Error(`TTS synthesis failed with status ${res.status}`);
+                }
+
+                const blob = await res.blob();
+                if (blob.size === 0) {
+                    throw new Error('Received empty audio stream');
+                }
+
+                if (currentAudioBlobUrl) {
+                    URL.revokeObjectURL(currentAudioBlobUrl);
+                }
+                currentAudioBlobUrl = URL.createObjectURL(blob);
+
+                elements.globalAudioPlayer.src = currentAudioBlobUrl;
+                await elements.globalAudioPlayer.play();
+                setPlayingState(true);
+            } catch (err) {
+                console.error('Audio playback failed:', err);
+                showToast(`Audio synthesis failed: ${err.message}`, 'error');
+                setPlayingState(false);
+            }
+        }
+
+        // Quick Listen button on card
+        window.playVoiceSample = function(shortName, e) {
+            if (e) e.stopPropagation();
+            playSpeech(shortName);
+        };
+
+        // Download MP3
+        window.downloadVoiceAudio = async function(shortName = null, e = null) {
+            if (e) e.stopPropagation();
+            const targetVoice = shortName || STATE.activeVoice;
+            const text = elements.textInput.value.trim() || 'Ultron Neural Speech Matrix Online.';
+            const tuning = getTuningParams();
+
+            showToast(`Preparing MP3 download (${targetVoice})...`, 'info');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/synthesize`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: text,
+                        voice: targetVoice,
+                        rate: tuning.rate,
+                        pitch: tuning.pitch,
+                        volume: tuning.volume
+                    })
+                });
+
+                if (!res.ok) throw new Error('Download synthesis failed');
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = `Ultron_${targetVoice}_${Date.now()}.mp3`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+
+                showToast(`Downloaded MP3 (${targetVoice})! 🎉`, 'success');
+            } catch (err) {
+                console.error('Download error:', err);
+                showToast(`Download failed: ${err.message}`, 'error');
+            }
+        };
+
+        // Audio Player State Handler
+        function setPlayingState(playing) {
+            STATE.isPlaying = playing;
+            if (playing) {
+                elements.playBtnText.innerText = 'Stop Speech';
+                elements.playerPlaySvg.classList.add('hidden');
+                elements.playerPauseSvg.classList.remove('hidden');
+                elements.playerEqualizer.classList.add('animating');
+            } else {
+                elements.playBtnText.innerText = 'Play Speech';
+                elements.playerPlaySvg.classList.remove('hidden');
+                elements.playerPauseSvg.classList.add('hidden');
+                elements.playerEqualizer.classList.remove('animating');
+            }
+        }
+
+        // Audio Element Listeners
+        elements.globalAudioPlayer.addEventListener('play', () => setPlayingState(true));
+        elements.globalAudioPlayer.addEventListener('pause', () => setPlayingState(false));
+        elements.globalAudioPlayer.addEventListener('ended', () => setPlayingState(false));
+        elements.globalAudioPlayer.addEventListener('timeupdate', () => {
+            const current = elements.globalAudioPlayer.currentTime;
+            const dur = elements.globalAudioPlayer.duration;
+            elements.currentTimeLabel.innerText = formatTime(current);
+            elements.durationLabel.innerText = formatTime(dur);
+            if (!isNaN(dur) && dur > 0) {
+                const pct = (current / dur) * 100;
+                elements.progressFill.style.width = `${pct}%`;
+            }
+        });
+
+        // Seek Bar Click
+        elements.progressBar.addEventListener('click', (e) => {
+            const rect = elements.progressBar.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            if (!isNaN(elements.globalAudioPlayer.duration)) {
+                elements.globalAudioPlayer.currentTime = pos * elements.globalAudioPlayer.duration;
+            }
+        });
+
+        // Player Bar Toggle
+        elements.playerToggleBtn.addEventListener('click', () => {
+            if (elements.globalAudioPlayer.paused) {
+                if (!elements.globalAudioPlayer.src) {
+                    playSpeech();
+                } else {
+                    elements.globalAudioPlayer.play();
+                }
+            } else {
+                elements.globalAudioPlayer.pause();
+            }
+        });
+
+        // Master Play / Stop Button
+        elements.masterPlayBtn.addEventListener('click', () => {
+            if (STATE.isPlaying) {
+                elements.globalAudioPlayer.pause();
+                elements.globalAudioPlayer.currentTime = 0;
+                setPlayingState(false);
+            } else {
+                playSpeech();
+            }
+        });
+
+        // Master Download Button
+        elements.masterDownloadBtn.addEventListener('click', () => {
+            downloadVoiceAudio();
+        });
+
+        elements.playerDownloadBtn.addEventListener('click', () => {
+            downloadVoiceAudio();
+        });
+
+        // Copy Voice ID Button
+        elements.copyVoiceIdBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(STATE.activeVoice).then(() => {
+                showToast(`Copied Voice ID: ${STATE.activeVoice}`, 'success');
+            }).catch(() => {
+                showToast('Clipboard permission denied', 'error');
+            });
+        });
+
+        // Slider Value Listeners
+        elements.rateSlider.addEventListener('input', (e) => {
+            const v = parseInt(e.target.value, 10);
+            const mult = ((100 + v) / 100).toFixed(1);
+            elements.rateValue.innerText = `${mult}x (${v >= 0 ? '+' : ''}${v}%)`;
+        });
+
+        elements.pitchSlider.addEventListener('input', (e) => {
+            const v = parseInt(e.target.value, 10);
+            elements.pitchValue.innerText = `${v >= 0 ? '+' : ''}${v}Hz`;
+        });
+
+        elements.volumeSlider.addEventListener('input', (e) => {
+            const v = parseInt(e.target.value, 10);
+            elements.volumeValue.innerText = `${v}%`;
+        });
+
+        // Preset Text Chips
+        elements.presetChips.addEventListener('click', (e) => {
+            if (e.target.classList.contains('preset-btn') && !e.target.classList.contains('clear-btn')) {
+                elements.textInput.value = e.target.getAttribute('data-text');
+                showToast('Prompt updated', 'info');
+            }
+        });
+
+        elements.clearTextBtn.addEventListener('click', () => {
+            elements.textInput.value = '';
+            elements.textInput.focus();
+        });
+
+        // Search Input
+        elements.searchInput.addEventListener('input', (e) => {
+            STATE.searchQuery = e.target.value;
+            renderVoiceGrid();
+        });
+
+        elements.clearSearchBtn.addEventListener('click', () => {
+            elements.searchInput.value = '';
+            STATE.searchQuery = '';
+            renderVoiceGrid();
+            elements.searchInput.focus();
+        });
+
+        // Gender Filters
+        elements.genderFilters.addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-pill')) {
+                elements.genderFilters.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                STATE.selectedGender = e.target.getAttribute('data-gender');
+                renderVoiceGrid();
+            }
+        });
+
+        // Quick Locale Chips
+        elements.quickLocaleBar.addEventListener('click', (e) => {
+            if (e.target.classList.contains('locale-chip')) {
+                elements.quickLocaleBar.querySelectorAll('.locale-chip').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                STATE.selectedLocale = e.target.getAttribute('data-locale');
+                renderVoiceGrid();
+            }
+        });
+
+        // Favorites Filter Toggle
+        elements.favFilterBtn.addEventListener('click', () => {
+            STATE.showFavoritesOnly = !STATE.showFavoritesOnly;
+            elements.favFilterBtn.classList.toggle('active', STATE.showFavoritesOnly);
+            renderVoiceGrid();
+        });
+
+        // Global Grid Delegation for Star Favorites
+        elements.voiceGrid.addEventListener('click', (e) => {
+            if (e.target.classList.contains('fav-star-btn')) {
+                e.stopPropagation();
+                const vName = e.target.getAttribute('data-fav');
+                toggleFavorite(vName);
+            }
+        });
+
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check if text was passed from STT Studio
+            const prefill = sessionStorage.getItem('ultron_tts_prefill');
+            if (prefill) {
+                elements.textInput.value = prefill;
+                sessionStorage.removeItem('ultron_tts_prefill');
+                showToast('Imported text from STT Studio! 🎙️', 'success');
+            }
+            loadVoices();
+        });
+    </script>
+</body>
+</html>
