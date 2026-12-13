@@ -305,10 +305,13 @@
             toastContainer: document.getElementById('toastContainer')
         };
 
-        // Dynamic API Base URL resolver (Supports direct server, Live Server port 5500, Vite, or file://)
-        const API_BASE = (window.location.port === '5050') 
-            ? '' 
-            : (window.location.hostname ? `http://${window.location.hostname}:5050` : 'http://localhost:5050');
+        // Dynamic API Base URL resolver (same-origin on deployed HTTPS/5050; localhost:5050 only for file:// or dev servers)
+        const LOCAL_DEV_PORTS = new Set(['5500', '5501', '5173', '3000', '8080']);
+        const API_BASE = window.location.protocol === 'file:'
+            ? 'http://localhost:5050'
+            : LOCAL_DEV_PORTS.has(window.location.port)
+                ? `http://${window.location.hostname}:5050`
+                : '';
 
         // Country Flag Emoji Resolver
         function getFlagEmoji(locale) {
