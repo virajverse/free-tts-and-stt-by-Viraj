@@ -375,7 +375,7 @@ const server = http.createServer((req, res) => {
     }
 
     // 9. Health Check
-    if (pathname === '/api/health') {
+    if (pathname === '/api/health' || pathname === '/health') {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({
             status: 'ONLINE',
